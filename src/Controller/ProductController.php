@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Product;
+use Doctrine\ORM\EntityManagerInterface;
+use App\Form\ProductType;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+
+final class ProductController extends AbstractController
+{
+    #[Route('/product', name: 'app_product')]
+    public function index(Request $request, EntityManagerInterface $em): Response
+    {
+        $product = new Product();
+        $form = $this->createForm(ProductType::class, $product);
+
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()){
+
+            /** @var UploadedFile $imageFile */
+            $imageFile = $form->get('image')->getData();
+ 
+            if ($imageFile) {
+                $newFilename = uniqid().'.'.$imageFile->guessExtension();
+ 
+                try {
+                    $imageFile->move(
+                        $this->getParameter('upload_directory'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                    $this->addFlash('error', 'Failed to upload image');
+                }
+ 
+                $product->setImage($newFilename);
+            }
+
+            $em->persist($product);
+            $em->flush();
+
+            $this->addFlash('success', 'Product added');
+            return $this->redirectToRoute('app_product');
+        }
+
+        $products = $em->getRepository(Product::class)->findAll();
+
+        return $this->render('product/index.html.twig', [
+            'products' => $products,
+            'form' => $form->createView()
+        ]);
+    }
+}
+
+// https://sharemycode.fr/q3a
