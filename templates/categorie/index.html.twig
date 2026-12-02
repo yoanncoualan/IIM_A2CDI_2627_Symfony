@@ -14,10 +14,12 @@
         </h2>
         <p>{{ cat.description }}</p>
 
-        <form action="{{path('app_category_delete', {id: cat.id})}}" method="POST">
-            <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ cat.id) }}">
-            <input type="submit" value="Delete">
-        </form>
+        {% if is_granted('ROLE_USER') %}
+            <form action="{{path('app_category_delete', {id: cat.id})}}" method="POST">
+                <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ cat.id) }}">
+                <input type="submit" value="Delete">
+            </form>
+        {% endif %}
 
         <hr>
     {% else %}

@@ -9,6 +9,7 @@ use App\Entity\Category;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Form\CategoryType;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/{_locale}', requirements: ['_locale' => 'en|fr'])]
 final class CategorieController extends AbstractController
@@ -56,6 +57,7 @@ final class CategorieController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_USER')]
     #[Route('/category/delete/{id}', name: 'app_category_delete')]
     public function delete(Request $request, EntityManagerInterface $em, Category $category)
     {
