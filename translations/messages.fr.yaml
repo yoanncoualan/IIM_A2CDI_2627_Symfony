@@ -1,0 +1,7 @@
+hello: Bonjour
+ 
+category:
+  title: Liste des catégories
+  nbr: Il y a %nb% catégories
+
+Create category: Créer la catégorie

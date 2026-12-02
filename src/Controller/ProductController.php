@@ -11,6 +11,7 @@ use App\Form\ProductType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 
+#[Route('/{_locale}', requirements: ['_locale' => 'en|fr'])]
 final class ProductController extends AbstractController
 {
     #[Route('/product', name: 'app_product')]

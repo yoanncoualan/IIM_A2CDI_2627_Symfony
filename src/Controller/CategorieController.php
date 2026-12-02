@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Form\CategoryType;
 use Symfony\Component\HttpFoundation\Request;
 
+#[Route('/{_locale}', requirements: ['_locale' => 'en|fr'])]
 final class CategorieController extends AbstractController
 {
     #[Route('/', name: 'app_categorie')]
