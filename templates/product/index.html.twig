@@ -8,6 +8,13 @@
     <h3>{{ product.title }}</h3>
     <p>{{ product.content }}</p>
     <p>{{ product.category.title }}</p>
+    {% if product.image %}
+        <img src="{{ asset('uploads/' ~ product.image) }}" width="200" alt="{{ product.title }}">
+    {% endif %}
+    <form action="{{path('app_product_delete', {id: product.id})}}" method="POST">
+        <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ product.id) }}">
+        <input type="submit" value="Delete">
+    </form>
 {% else %}
     <p>Aucun produit</p>
 {% endfor %}
